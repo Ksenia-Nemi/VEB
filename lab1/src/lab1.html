@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Junior School - Программирование для детей</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #7c3aed;
+            --accent: #06d6a0;
+            --text: #1f2937;
+            --light: #f8fafc;
+            --gray: #64748b;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-accent:hover {
+            background-color: #05b388;
+        }
+
+        /* Шапка с меню */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .logo-text {
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary);
+            background-color: rgba(37, 99, 235, 0.1);
+        }
+
+        /* Основной контент */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* О школе */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Наши программы */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .program-icon {
+            height: 120px;
+            background-color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 40px;
+        }
+
+        .program-content {
+            padding: 25px;
+        }
+
+        .program-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Таблица с расписанием */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .schedule-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .schedule-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .schedule-table tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .schedule-table tr:hover {
+            background-color: #e8f4f8;
+        }
+
+        .age-badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--text);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Преподаватели */
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .teacher-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .teacher-photo {
+            height: 200px;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-size: 60px;
+        }
+
+        .teacher-info {
+            padding: 20px;
+        }
+
+        .teacher-info h3 {
+            margin-bottom: 5px;
+        }
+
+        .teacher-position {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        /* Галерея */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            height: 200px;
+            background-color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Форма обратной связи */
+        .contact-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        /* Футер */
+        footer {
+            background-color: var(--text);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #cbd5e1;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: background-color 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 15px;
+            }
+
+            nav ul li {
+                margin-left: 15px;
+                margin-right: 15px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Шапка с меню -->
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <div class="logo-icon">{ }</div>
+            <div class="logo-text">IT<span>Junior</span></div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#about">О школе</a></li>
+                <li><a href="#programs">Программы</a></li>
+                <li><a href="#schedule">Расписание</a></li>
+                <li><a href="#teachers">Преподаватели</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<!-- Основной контент -->
+<main>
+    <!-- Герой-секция -->
+    <section class="hero">
+        <div class="container">
+            <h1>IT Junior School: Программирование для детей от 7 до 16 лет</h1>
+            <p>Помогаем детям освоить цифровые навыки, развить логическое мышление и создать первые IT-проекты в современной образовательной среде</p>
+            <div class="hero-buttons">
+                <a href="#programs" class="btn">Выбрать программу</a>
+                <a href="#contact" class="btn btn-accent">Записаться на пробный урок</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- О школе -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>О нашей школе</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>IT Junior School — это частная школа программирования для детей, где мы создаем будущее уже сегодня. Мы верим, что каждый ребенок обладает потенциалом стать создателем технологий, а не просто их потребителем.</p>
+                    <p>Наша миссия — развивать у детей computational thinking (вычислительное мышление), креативность и навыки решения сложных задач через программирование и цифровое творчество.</p>
+                    <p>Мы используем современные образовательные методики, проектный подход и индивидуальный план развития для каждого ученика. Наши преподаватели — практикующие IT-специалисты с педагогическим опытом.</p>
+                    <p>Помимо технических навыков, мы уделяем внимание развитию soft skills: работе в команде, презентации проектов и критическому мышлению.</p>
+                </div>
+                <div class="about-image">
+                    <div style="width:100%;height:350px;background-color:#e2e8f0;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:18px;">Изображение класса программирования</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Наши программы -->
+    <section id="programs" style="background-color: #f1f5f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши программы</h2>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">
+                        { }
+                    </div>
+                    <div class="program-content">
+                        <h3>Визуальное программирование</h3>
+                        <p>Для детей 7-9 лет. Изучение основ алгоритмического мышления через Scratch и блочное программирование. Создание первых игр и анимаций.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+                        &lt;/&gt;
+                    </div>
+                    <div class="program-content">
+                        <h3>Веб-разработка</h3>
+                        <p>Для детей 10-13 лет. Основы HTML, CSS и JavaScript. Создание собственных веб-сайтов и интерактивных приложений.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+                        Python
+                    </div>
+                    <div class="program-content">
+                        <h3>Python и алгоритмы</h3>
+                        <p>Для детей 12-16 лет. Изучение одного из самых популярных языков программирования. Решение задач, создание игр и приложений.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+                        Robo
+                    </div>
+                    <div class="program-content">
+                        <h3>Робототехника</h3>
+                        <p>Для детей 9-14 лет. Программирование роботов на различных платформах. Развитие инженерного мышления и понимания физических процессов.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+                        GameDev
+                    </div>
+                    <div class="program-content">
+                        <h3>Разработка игр</h3>
+                        <p>Для детей 11-16 лет. Создание 2D и 3D игр на Unity и других движках. Изучение геймдизайна и игровых механик.</p>
+                    </div>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+                        AI
+                    </div>
+                    <div class="program-content">
+                        <h3>Искусственный интеллект</h3>
+                        <p>Для подростков 14-16 лет. Основы машинного обучения и анализа данных. Создание простых AI-моделей и чат-ботов.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Расписание -->
+    <section id="schedule">
+        <div class="container">
+            <div class="section-title">
+                <h2>Расписание занятий</h2>
+            </div>
+            <table class="schedule-table">
+                <thead>
+                <tr>
+                    <th>Программа</th>
+                    <th>Возраст</th>
+                    <th>Дни недели</th>
+                    <th>Время</th>
+                    <th>Продолжительность</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Визуальное программирование</td>
+                    <td><span class="age-badge">7-9 лет</span></td>
+                    <td>Понедельник, Среда</td>
+                    <td>16:00 - 17:30</td>
+                    <td>1,5 часа</td>
+                </tr>
+                <tr>
+                    <td>Веб-разработка</td>
+                    <td><span class="age-badge">10-13 лет</span></td>
+                    <td>Вторник, Четверг</td>
+                    <td>16:30 - 18:00</td>
+                    <td>1,5 часа</td>
+                </tr>
+                <tr>
+                    <td>Python и алгоритмы</td>
+                    <td><span class="age-badge">12-16 лет</span></td>
+                    <td>Понедельник, Пятница</td>
+                    <td>17:00 - 18:30</td>
+                    <td>1,5 часа</td>
+                </tr>
+                <tr>
+                    <td>Робототехника</td>
+                    <td><span class="age-badge">9-14 лет</span></td>
+                    <td>Среда, Пятница</td>
+                    <td>15:30 - 17:00</td>
+                    <td>1,5 часа</td>
+                </tr>
+                <tr>
+                    <td>Разработка игр</td>
+                    <td><span class="age-badge">11-16 лет</span></td>
+                    <td>Вторник, Четверг</td>
+                    <td>17:30 - 19:00</td>
+                    <td>1,5 часа</td>
+                </tr>
+                <tr>
+                    <td>Искусственный интеллект</td>
+                    <td><span class="age-badge">14-16 лет</span></td>
+                    <td>Суббота</td>
+                    <td>11:00 - 14:00</td>
+                    <td>3 часа</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Преподаватели -->
+    <section id="teachers" style="background-color: #f1f5f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши преподаватели</h2>
+            </div>
+            <div class="teachers-grid">
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        👨‍💻
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Алексей Петров</h3>
+                        <div class="teacher-position">Full-stack разработчик</div>
+                        <p>Опыт работы 8 лет. Специализируется на веб-разработке и Python. Преподает детям с 2018 года.</p>
+                    </div>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        👩‍💻
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Мария Сидорова</h3>
+                        <div class="teacher-position">Game Developer</div>
+                        <p>Разрабатывает мобильные игры. Преподает геймдизайн и разработку на Unity более 5 лет.</p>
+                    </div>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        👨‍🔬
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Дмитрий Козлов</h3>
+                        <div class="teacher-position">Data Scientist</div>
+                        <p>Специалист по машинному обучению. Учит детей основам AI и анализа данных.</p>
+                    </div>
+                </div>
+                <div class="teacher-card">
+                    <div class="teacher-photo">
+                        👩‍🔧
+                    </div>
+                    <div class="teacher-info">
+                        <h3>Ольга Новикова</h3>
+                        <div class="teacher-position">Инженер-робототехник</div>
+                        <p>Занимается разработкой робототехнических систем. Преподает робототехнику с 2016 года.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Галерея</h2>
+            </div>
+            <div class="gallery">
+                <div class="gallery-item">Фото с занятия</div>
+                <div class="gallery-item">Проекты учеников</div>
+                <div class="gallery-item">Учебный класс</div>
+                <div class="gallery-item">Хакатон 2023</div>
+                <div class="gallery-item">Выпускной проект</div>
+                <div class="gallery-item">Робототехника</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" style="background-color: #f1f5f9;">
+        <div class="container">
+            <div class="section-title">
+                <h2>Записаться на пробный урок</h2>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Имя ребенка</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="age">Возраст</label>
+                            <input type="number" id="age" min="7" max="16" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="parent">Имя родителя</label>
+                        <input type="text" id="parent" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="program">Интересующая программа</label>
+                        <select id="program" required>
+                            <option value="">Выберите программу</option>
+                            <option value="visual">Визуальное программирование (7-9 лет)</option>
+                            <option value="web">Веб-разработка (10-13 лет)</option>
+                            <option value="python">Python и алгоритмы (12-16 лет)</option>
+                            <option value="robotics">Робототехника (9-14 лет)</option>
+                            <option value="gamedev">Разработка игр (11-16 лет)</option>
+                            <option value="ai">Искусственный интеллект (14-16 лет)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Дополнительная информация</label>
+                        <textarea id="message" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Отправить заявку</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Футер -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>IT Junior School</h3>
+                <p>Частная школа программирования для детей. Мы помогаем детям освоить цифровые навыки и развить логическое мышление в современной образовательной среде.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <p>📍 Москва, ул. Образцова, 15</p>
+                <p>📞 +7 (495) 123-45-67</p>
+                <p>✉️ info@itjunior.ru</p>
+            </div>
+            <div class="footer-section">
+                <h3>Часы работы</h3>
+                <p>Пн-Пт: 10:00 - 20:00</p>
+                <p>Сб: 10:00 - 18:00</p>
+                <p>Вс: выходной</p>
+            </div>
+            <div class="footer-section">
+                <h3>Социальные сети</h3>
+                <p>Подписывайтесь на нас в социальных сетях</p>
+                <div class="social-links">
+                    <a href="#">VK</a>
+                    <a href="#">TG</a>
+                    <a href="#">YT</a>
+                    <a href="#">IG</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 IT Junior School. Все права защищены.</p>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
